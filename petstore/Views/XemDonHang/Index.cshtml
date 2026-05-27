@@ -1,0 +1,62 @@
+﻿@model IEnumerable<petstore.Models.DonHang>
+
+@{
+    ViewBag.Title = "Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="body fix-width scroll-inner">
+    <table class="table table-striped">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.makh) <!-- Customer ID --></th>
+            <th>@Html.DisplayNameFor(model => model.thanhtoan) <!-- Payment --></th>
+            <th>@Html.DisplayNameFor(model => model.giaohang) <!-- Delivery Status --></th>
+            <th>@Html.DisplayNameFor(model => model.ngaydat) <!-- Order Date --></th>
+            <th>@Html.DisplayNameFor(model => model.ngaygiao) <!-- Delivery Date --></th>
+            <th>Action</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.makh)</td>
+                <td>@Html.DisplayFor(modelItem => item.thanhtoan)</td>
+                <td>
+                    @if (item.giaohang == "chờ xử lý")
+                    {
+                        <div style="color: #007bff;">Waiting</div>
+                    }
+                    else if (item.giaohang == "đang xử lý")
+                    {
+                        <div style="color: orange;">Processing</div>
+                    }
+                    else if (item.giaohang == "đang giao")
+                    {
+                        <div style="color: forestgreen;">Shipping</div>
+                    }
+                    else if (item.giaohang == "giao thành công")
+                    {
+                        <div style="color: green;">Delivered</div>
+                    }
+                    else if (item.giaohang == "hủy")
+                    {
+                        <div style="color: red;">Cancelled</div>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.ngaydat)</td>
+                <td>@Html.DisplayFor(modelItem => item.ngaygiao)</td>
+                <td>
+                    @Html.ActionLink("Order Details", "DetailsCTDH2", new { id = item.madon })
+                </td>
+
+                @if (item.giaohang == "chờ xử lý")
+                {
+                    <td>
+                        @Html.ActionLink("Cancel Order", "HuyDon", new { id = item.madon })
+                    </td>
+                }
+            </tr>
+        }
+        <div class="text-danger">@Html.Raw(TempData["thongbao"])</div>
+    </table>
+</div>

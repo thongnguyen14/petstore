@@ -1,0 +1,212 @@
+﻿@model petstore.Models.DichVu
+@{
+    ViewBag.Title = "Pet Services";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="post-slider">
+    <div class="post-wrapper">
+        <div class="post">
+            <h1 style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);" class="text-white mb-5">
+                Pet Care Services at Pet Store
+
+                <div class="row mt-5">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="mainServices">
+                            <i class="fa fa-paw"></i>
+                            <div class="mainServices__content">
+                                <h3>Pet Care</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4">
+                        <div class="mainServices">
+                            <i class="fa fa-cutlery"></i>
+                            <div class="mainServices__content">
+                                <h3>Food & Drink</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-4">
+                        <div class="mainServices">
+                            <i class="fa fa-gavel"></i>
+                            <div class="mainServices__content">
+                                <h3>Toys & Accessories</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </h1>
+            <img src="~/Content/images/banner_5-scaled.jpg" alt="Pet Store Banner">
+        </div>
+    </div>
+</div>
+
+<div class="modal">
+    <div class="modal-overlay modal-toggle"></div>
+    <div class="modal-wrapper modal-transition">
+
+        <h4 class="text-danger">@Html.Raw(TempData["mgss"])</h4>
+
+        <div class="modal-header">
+            <button class="modal-close modal-toggle btn fa fa-times" style="outline: none;"></button>
+            <h2 class="modal-heading">Book an Appointment</h2>
+        </div>
+
+        <style>
+            .form-horizontal .control-label {
+                text-align: unset !important;
+            }
+        </style>
+
+        <div class="modal-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    @if (Session["Username"] != null)
+                    {
+                        <div style="display:none;">@Session["Username"]</div>
+                    }
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.hoten, "Full Name", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-12">
+                            @Html.EditorFor(model => model.hoten, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter full name" } })
+                            @Html.ValidationMessageFor(model => model.hoten, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.email, "Email", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-12">
+                            @Html.EditorFor(model => model.email, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter email" } })
+                            @Html.ValidationMessageFor(model => model.email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.sdt, "Phone", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-12">
+                            @Html.EditorFor(model => model.sdt, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter phone number" } })
+                            @Html.ValidationMessageFor(model => model.sdt, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.diachi, "Address", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-12">
+                            @Html.EditorFor(model => model.diachi, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter address" } })
+                            @Html.ValidationMessageFor(model => model.diachi, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.tendichvu, "Service Type", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-12">
+                            <style>
+                                select.form-control:not([size]):not([multiple]) {
+                                    height: unset !important;
+                                }
+                            </style>
+                            <select id="loaidv" name="loaidv" class="form-control">
+                                <option value="Comprehensive Care">Comprehensive Care</option>
+                                <option value="Bath & Grooming">Bath & Grooming</option>
+                                <option value="Pet Spa">Pet Spa</option>
+                            </select>
+                            @Html.ValidationMessageFor(model => model.tendichvu, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ngaydat, "Booking Date", htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-12">
+                            <input type="date" name="ngaydat" class="form-control" required />
+                            @Html.ValidationMessageFor(model => model.ngaydat, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-10">
+                            <input type="submit" value="Confirm Appointment" class="btn btn-danger" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="body">
+    <div class="container-fluid" style="padding: 0!important;">
+        <div style="background-image: url('../../Content/images/bg_7.jpg')" class="service-banner">
+            <div class="boxservice">
+                <h3 class="h1-title">
+                    PetStore – Your Pet’s Paradise with Complete Care!
+                </h3>
+                <p>At PetStore, we aim to be a second home for your furry friends, offering essential products and services to keep them happy and healthy.</p>
+                <button class="btn btn-danger mt-5 modal-toggle">Book Your Appointment Today!</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4" style="padding: 15px!important;">
+            <div style="background-color: #2885BA" class="service-list__content-box">
+                <img src="~/Content/images/svmeo.jpg" alt="Pet Care">
+                <h3 class="h1-title">1. Top-Notch Pet Care Services</h3>
+                <p>
+                    Going on a trip or busy with work? Don’t worry! Our modern pet hotel ensures your beloved companion is safe, comfortable, and well cared for while you’re away.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4" style="padding: 15px!important;">
+            <div style="background-color: #B56256" class="service-list__content-box">
+                <img src="~/Content/images/svmeo2.jpg" alt="Pet Food">
+                <h3 class="h1-title">2. High-Quality Pet Food & Essentials</h3>
+                <p>
+                    We provide everything your pet needs, from nutritious food to hygiene products, all at great prices and top quality.
+                </p>
+                <p>
+                    Enjoy a variety of tasty treats from leading local and international brands, guaranteed to satisfy even the pickiest eaters.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-4" style="padding: 15px!important;">
+            <div style="background-color: #5C9CCA" class="service-list__content-box">
+                <img src="~/Content/images/svmeo3.jpg" alt="Spa & Grooming">
+                <h3 class="h1-title">3. Professional Spa & Grooming Services</h3>
+                <p>
+                    Treat your pet to relaxing spa sessions, baths, and grooming services. Our trained staff ensures your furry friend looks and feels their best every day.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="service-text mb30">
+        <div class="service-text__content">
+            <h2 class="h2-title">
+                Dedicated, loving care for your pets is at the heart of everything we do. At PetStore, we’re always ready to welcome you and your beloved companions!
+            </h2>
+        </div>
+
+        <div class="d-flex justify-content-center align-items-center">
+            <img class="banner-service" src="~/Content/images/svbg.jpg" alt="Pet Banner">
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.modal-toggle').on('click', function (e) {
+            e.preventDefault();
+            $('.modal').toggleClass('is-visible');
+        });
+    })
+</script>

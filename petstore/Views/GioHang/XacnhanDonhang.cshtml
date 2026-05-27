@@ -1,0 +1,16 @@
+﻿@{
+    ViewBag.Title = "OrderConfirmation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="body">
+    <center style="height: 300px; padding-top: 10px;">
+        <h1 class="text-success">Order Successful!</h1>
+        <h2>Your order is being confirmed</h2>
+        <h3>We will deliver your order as soon as possible!</h3>
+    </center>
+
+    <a href="@Url.Action("ListSanPham", "SanPham")">
+        Back to Home
+    </a>
+</div>

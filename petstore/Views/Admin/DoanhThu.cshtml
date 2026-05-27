@@ -1,0 +1,52 @@
+﻿@model IEnumerable<petstore.Models.DonHang>
+
+@{
+    ViewBag.Title = "Revenue";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@if (Session["Staff"] != null)
+{
+    <div class="p-3 text-danger">You do not have permission to access this site!!!</div>
+}
+else
+{
+
+<div class="col-lg-12 padding-8">
+
+    <h3>Total Revenue</h3>
+
+    <h2>@String.Format("{0:N0}", @ViewBag.TongDoanhThu) vnđ</h2>
+
+    @using (Html.BeginForm("DoanhThuNgay", "Admin", FormMethod.Post))
+    {
+        <h4 class="text-danger">@Html.Raw(TempData["msgDate"])</h4>
+
+        <h3 class="mt-5">Total Day Revenue</h3>
+        <input type="date" name="NgayGiao" required />
+
+        <input type="submit" value="Enter" />
+
+    }
+
+    @using (Html.BeginForm("DoanhThuThang", "Admin", FormMethod.Post))
+    {
+        <h3 class="mt-5">Total Month Revenue </h3>
+        <input type="date" name="NgayGiao" required />
+
+        <input type="submit" value="Enter" />
+
+    }
+
+    @using (Html.BeginForm("DoanhThuNam", "Admin", FormMethod.Post))
+    {
+        <h3 class="mt-5">Total Year Revenue</h3>
+        <input type="date" name="NgayGiao" required />
+
+        <input type="submit" value="Enter" />
+
+    }
+
+
+</div>
+}

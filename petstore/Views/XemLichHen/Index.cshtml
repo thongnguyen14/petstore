@@ -1,0 +1,65 @@
+﻿@model IEnumerable<petstore.Models.DichVu>
+
+@{
+    ViewBag.Title = "Service Booking";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="body fix-width scroll-inner">
+    <table class="table table-striped">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.hoten) <!-- Full Name -->
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.email) <!-- Email -->
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.sdt) <!-- Phone -->
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.diachi) <!-- Address -->
+            </th>
+            <th>Status</th>
+            <th>Service Type</th>
+            <th>
+                @Html.DisplayNameFor(model => model.ngaydat) <!-- Booking Date -->
+            </th>
+            <th>Action</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.hoten)</td>
+                <td>@Html.DisplayFor(modelItem => item.email)</td>
+                <td>@Html.DisplayFor(modelItem => item.sdt)</td>
+                <td>@Html.DisplayFor(modelItem => item.diachi)</td>
+                <td>
+                    @if (item.trangthai == "đang chờ")
+                    {
+                        <div style="color: #007bff;">Waiting</div>
+                    }
+                    else if (item.trangthai == "chờ khách đến")
+                    {
+                        <div style="color: green;">Customer Arriving</div>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.tendichvu)</td>
+                <td>@Html.DisplayFor(modelItem => item.ngaydat)</td>
+                <td>
+                    @if (item.trangthai == "đang chờ")
+                    {
+                        <span>@Html.ActionLink("Cancel Appointment", "HuyDichVu", new { id = item.iddichvu })</span>
+                    }
+                    else if (item.trangthai == "chờ khách đến")
+                    {
+                        <span></span>
+                    }
+                </td>
+            </tr>
+        }
+
+        <div class="text-danger">@Html.Raw(TempData["thongbao1"])</div>
+    </table>
+</div>

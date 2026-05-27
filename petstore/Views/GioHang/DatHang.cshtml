@@ -1,0 +1,137 @@
+﻿@model IEnumerable<petstore.Models.Giohang>
+
+@{
+    ViewBag.Title = "Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="body fix-width scroll-inner">
+    <table class="table table-striped">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.masp)</th>
+            <th>@Html.DisplayNameFor(model => model.tensp)</th>
+            <th>@Html.DisplayNameFor(model => model.hinh)</th>
+            <th>@Html.DisplayNameFor(model => model.giakhuyenmai)</th>
+            <th>@Html.DisplayNameFor(model => model.iSoluong)</th>
+            <th>@Html.DisplayNameFor(model => model.dThanhtien)</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.masp)</td>
+                <td>@Html.DisplayFor(modelItem => item.tensp)</td>
+                <td><img src="@item.hinh" width="200" /></td>
+
+                @using (Html.BeginForm("CapnhatGiohang", "Giohang", new { @id = item.masp }))
+                {
+                    <td>@String.Format("{0:0,0}", item.giakhuyenmai)</td>
+                    <td>@Html.DisplayFor(modelItem => item.iSoluong)</td>
+                    <td>@Html.DisplayFor(modelItem => item.dThanhtien)</td>
+                }
+
+            <tr style="font-weight: bold; text-align: right;">
+                <td colspan="6">@Html.ActionLink("Back to Cart", "Giohang", "GioHang")</td>
+            </tr>
+            </tr>
+        }
+
+        <tr style="font-weight: bold; text-align: right; color: red;">
+            <td>Product types: @ViewBag.Tongsoluongsanpham</td>
+            <td>Total quantity: @ViewBag.Tongsoluong</td>
+            <td>
+                Total amount:
+                @String.Format("{0:0,0}", ViewBag.Tongtien) VND
+            </td>
+        </tr>
+    </table>
+</div>
+
+@using petstore.Models
+@{
+    KhachHang kh = (KhachHang)Session["TaiKhoan"];
+}
+
+<div class="body">
+    <div class="body__mainTitle">
+        <h3>CUSTOMER INFORMATION</h3>
+    </div>
+
+    <table align="center">
+        @using (Html.BeginForm())
+        {
+            @Html.ValidationSummary(true)
+            <tr style="height: 40px;">
+                <td>Full Name</td>
+                <td style="font-weight: bold">@kh.hoten</td>
+            </tr>
+            <tr style="height: 40px;">
+                <td>Email</td>
+                <td style="font-weight: bold">@kh.email</td>
+            </tr>
+            <tr style="height: 40px;">
+                <td>Address</td>
+                <td style="font-weight: bold">@kh.diachi</td>
+            </tr>
+            <tr style="height: 40px;">
+                <td>Phone</td>
+                <td style="font-weight: bold">@kh.dienthoai</td>
+            </tr>
+            <tr style="height: 40px;">
+                <td>Order Date</td>
+                <td style="font-weight: bold">@DateTime.Now.ToShortDateString()</td>
+            </tr>
+
+            <tr class="phuongthuctt">
+                <td>
+                    <div class="body__mainTitle">
+                        <h3>PAYMENT METHOD</h3>
+                    </div>
+
+                    <div>
+                        <div class="đ-flex">
+                            <input type="radio" id="op2" name="op1">
+                            <label for="op2" class="paymentContent">
+                                Cash on Delivery
+                            </label>
+                        </div>
+
+                        <div class="cod">
+                            Confirmation Info
+                            <input type="submit" value="Confirm" class="btn btn-success" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="đ-flex">
+                            <input type="radio" id="op1" name="op1" required>
+                            <label for="op1" class="paymentContent">Online Payment</label>
+                        </div>
+
+                        <div class="momo">
+                            <a href="@Url.Action("PaymentVNPay","GioHang")">
+                                <img src="~/Content/images/vnpay.png" width="200" height="100" />
+                            </a>
+                        </div>
+
+                        <hr />
+
+                        <div class="momo">
+                            <a href="@Url.Action("Payment","GioHang")">
+                                <img src="~/Content/images/momo.jpg" width="200" height="100" />
+                            </a>
+                        </div>
+
+                        <hr />
+
+                        <div class="momo">
+                            <a href="@Url.Action("PaymentPayPal","GioHang")">
+                                <img src="~/Content/images/paypal.jpg" width="200" height="100" />
+                            </a>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

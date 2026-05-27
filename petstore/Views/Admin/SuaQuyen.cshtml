@@ -1,0 +1,72 @@
+﻿@model petstore.Models.KhachHang
+
+@{
+    ViewBag.Title = "EditRole";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+@if (Session["Staff"] != null)
+{
+    <div class="p-3 text-danger">You do not have permission to access this page!!!</div>
+}
+else
+{
+    <div class="col-12">
+        <h3 class="p-2">Role Management</h3>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.makh)
+
+                <div class="form-group">
+                    <label class="control-label col-md-2">Full Name</label>
+                    <div class="col-md-10">
+                        <div class="form-control">@Model.hoten</div>
+                        @Html.ValidationMessageFor(model => model.hoten, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-md-2">Role</label>
+                    <div class="col-md-10">
+                        <select name="RoleID" id="roleSelect" class="form-control">
+                            <option selected>@Model.RoleID</option>
+                            <option value="1">1 - Admin</option>
+                            <option value="2">2 - User</option>
+                            <option value="3">3 - Staff</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-md-2">Status</label>
+                    <div class="col-md-10">
+                        <select name="status" id="statusSelect" class="form-control">
+                            <option selected>@Model.status</option>
+                            <option value="1">1 - Active</option>
+                            <option value="2">2 - Locked</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group d-flex p-2">
+                    <div class="col-md-offset-2 pr-2">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                    <div>
+                        @Html.ActionLink("Back", "ChiaQuyen", null, new { @class = "btn btn-default" })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

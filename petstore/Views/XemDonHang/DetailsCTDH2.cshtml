@@ -1,0 +1,110 @@
+﻿@model IEnumerable<petstore.Models.ChiTietDonHang>
+
+@{
+    ViewBag.Title = "Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="body ViewPrint">
+
+    <h3>Customer Information</h3>
+    @foreach (var m in ViewBag.ViewChiTietDH2)
+    {
+        <h5>Full Name: @m.khachhang.hoten</h5>
+        <h5>Email: @m.khachhang.email</h5>
+        <h5>Address: @m.khachhang.diachi</h5>
+        <h5>Phone: @m.khachhang.dienthoai</h5>
+    }
+
+    <h2>Product Details</h2>
+
+    <div class="fix-width scroll-inner">
+        <table class="table table-striped">
+            <tr>
+                <th>Order ID</th>
+                <th>Product Name</th>
+                <th>Image</th>
+                <th>Price</th>
+                <th>Discount</th>
+                <th>Promotional Price</th>
+                <th>Quantity</th>
+                <th>Review</th>
+            </tr>
+
+            @foreach (var item in ViewBag.ViewSP)
+            {
+                <tr>
+                    <td>@item.ctdh.madon</td>
+                    <td>@item.sanpham.tensp</td>
+                    <td><img src="@item.sanpham.hinh" height="100px" /></td>
+                    <td>@item.sanpham.giaban VNĐ</td>
+                    <td>@item.sanpham.giamgia %</td>
+                    <td>@String.Format("{0:N0}", @item.sanpham.giakhuyenmai) VNĐ</td>
+                    <td>@item.ctdh.soluong</td>
+
+                    @if (item.donhang.giaohang != "giao thành công")
+                    {
+                        <th>&nbsp;</th>
+                    }
+                    else if (item.donhang.giaohang == "giao thành công")
+                    {
+                        <th>
+                            <a href="@Url.Action("Details", "XemDonHang", new { id = item.sanpham.masp })">Review</a>
+                        </th>
+                    }
+                </tr>
+            }
+        </table>
+    </div>
+
+    @foreach (var item in Model.Take(1))
+    {
+        <tr>
+            <td><strong>Total Quantity:</strong> @Html.DisplayFor(modelItem => item.tongsoluong)</td>
+            <td><strong>Total Price:</strong> @String.Format("{0:N0}", item.tonggia) VNĐ</td>
+        </tr>
+    }
+
+</div>
+
+<div class="body" style="border: none; box-shadow: none; border-radius: none; margin-top: 10px;">
+    <div>
+        <button id="Print" class="btn btn-primary">Print</button>
+    </div>
+
+    <div class="mt-2">
+        @Html.ActionLink("Back", "Index")
+    </div>
+</div>
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script type="text/javascript" src="~/Content/admin/js/printThis.js"></script>
+
+<script>
+    jQuery(document).ready(function ($) {
+        $('#Print').on("click", function () {
+            $('.ViewPrint').printThis({
+                debug: false,
+                importCSS: true,
+                importStyle: false,
+                printContainer: true,
+                loadCSS: "",
+                pageTitle: "",
+                removeInline: false,
+                removeInlineSelector: "*",
+                printDelay: 333,
+                header: null,
+                footer: null,
+                base: false,
+                formValues: true,
+                canvas: false,
+                doctypeString: '...',
+                removeScripts: false,
+                copyTagClasses: false,
+                beforePrintEvent: null,
+                beforePrint: null,
+                afterPrint: null
+            });
+        });
+    });
+</script>
